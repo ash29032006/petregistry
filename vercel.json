@@ -2,6 +2,13 @@
   "version": 2,
   "builds": [
     {
+      "src": "artifacts/petretriever/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist/public"
+      }
+    },
+    {
       "src": "artifacts/api-server/src/app.ts",
       "use": "@vercel/node"
     }
@@ -10,6 +17,10 @@
     {
       "src": "/api/(.*)",
       "dest": "artifacts/api-server/src/app.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "artifacts/petretriever/dist/public/$1"
     }
   ]
 }
